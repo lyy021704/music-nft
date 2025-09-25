@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <!-- 继承 SpringBoot 父工程，统一 Spring 生态版本 -->
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.6.13</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.music.nft</groupId>
+  <artifactId>music-nft-parent</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging> <!-- 父工程打包类型为 pom -->
+  <!-- 子模块声明（后续创建子模块后需添加） --><modules>
+  <module>music-nft-common</module>
+  <module>music-nft-user</module>
+</modules>
+  <!-- 依赖版本管理（子模块引用时无需写版本） --><dependencyManagement>
+  <dependencies>
+    <!-- SpringCloud Alibaba 依赖（微服务核心） --><dependency>
+    <groupId>com.alibaba.cloud</groupId>
+    <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+    <version>2021.0.1.0</version>
+    <type>pom</type>
+    <scope>import</scope>
+  </dependency>
+    <!-- 通用工具模块（子模块依赖） --><dependency>
+    <groupId>com.music.nft</groupId>
+    <artifactId>music-nft-common</artifactId>
+    <version>${project.version}</version>
+  </dependency>
+    <!-- Web 依赖（接口开发） -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- MyBatis-Plus 依赖（数据库操作） --><dependency>
+    <groupId>com.baomidou</groupId>
+    <artifactId>mybatis-plus-boot-starter</artifactId>
+    <version>3.5.2</version>
+  </dependency>
+    <!-- MySQL 驱动依赖 --><dependency>
+    <groupId>mysql</groupId>
+    <artifactId>mysql-connector-java</artifactId>
+    <version>8.0.28</version>
+  </dependency>
+    <!-- JWT 依赖（登录认证） --><dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt</artifactId>
+    <version>0.9.1</version>
+  </dependency>
+    <!-- Lombok 依赖（简化代码） --><dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+  </dependency>
+  </dependencies>
+</dependencyManagement>
+  <!-- 通用配置（编码、编译版本） --><build>
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-compiler-plugin</artifactId>
+      <configuration>
+        <source>8</source> <!-- JDK 版本 --><target>8</target>
+        <encoding>UTF-8</encoding>
+      </configuration>
+    </plugin>
+  </plugins>
+</build>
+</project>
